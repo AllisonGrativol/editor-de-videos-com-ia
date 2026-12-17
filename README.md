@@ -1,5 +1,7 @@
 # Editor de Vídeos com IA
 
+![Editor de Vídeos com IA](assets/banner.svg)
+
 Editor de vídeo programático orientado por agentes para montagem, revisão e automação de cortes.
 
 > **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
