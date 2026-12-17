@@ -1,14 +1,29 @@
 # PROMPT PARA COLOCAR NO MUSE — Editor de Vídeos com IA
 
 ```text
-Muse, instale a ferramenta Editor de Vídeos com IA neste computador agora.
+Muse, instale e deixe funcionando neste computador a ferramenta Editor de Vídeos com IA.
 
 Repositório: https://github.com/AllisonGrativol/editor-de-videos-com-ia
-Para que ela serve: Editor de vídeo programático orientado por agentes para montagem, revisão e automação de cortes.
+O que ela é: Editor de vídeo programático orientado por agentes para montagem, revisão e automação de cortes.
+Topics do projeto: python, video-editing, agents, automation, ai, educacao
 
-Faça a instalação completa neste computador: baixe/clone o repositório, leia o README.md e o docs/architecture.md, instale as dependências gratuitas necessárias, configure a ferramenta, rode os testes e um exemplo de uso, e deixe um comando ou atalho pronto para eu usar. Se alguma parte ainda estiver só na estrutura inicial, implemente o menor funcionamento real necessário para instalar e usar a ferramenta, sem fingir que algo está pronto sem testar.
+Faça tudo, nesta ordem, sem pular etapa:
 
-Regras: explique em português brasileiro simples o que você instalou e como eu uso; não apague meus arquivos; peça minha confirmação antes de instalar algo fora da pasta do projeto ou que peça permissão de administrador; não coloque senhas ou tokens no código. Respeite direitos autorais, privacidade, termos de uso e consentimento das pessoas.
+1. ANALISE O REPOSITÓRIO INTEIRO antes de programar: README.md, docs/architecture.md, descrição, topics e estrutura de pastas. Entenda qual é a ferramenta, para quem ela serve e qual é o menor funcionamento real e útil dela. Se algo estiver ambíguo, escolha a opção mais simples e segura e me diga o que escolheu.
 
-No final, me mostre: onde a ferramenta ficou instalada, o comando para abrir/usar, o resultado do teste e como desinstalar se eu quiser.
+2. IMPLEMENTE O CÓDIGO COMPLETO E FUNCIONAL dentro de src/, certinho e organizado: ponto de entrada claro (ex.: src/main.py ou CLI equivalente), código limpo e comentado em português onde ajudar, mensagens de erro claras, sem senha/token/dado pessoal no código, e requirements.txt ou pyproject.toml quando houver dependências (prefira biblioteca padrão e ferramentas gratuitas). Nada de código de mentira, função vazia ou "TODO" no caminho principal.
+
+3. CRIE TESTES em tests/ cobrindo o caminho principal e os erros mais comuns, e RODE os testes até todos passarem. Se um teste falhar, corrija o código, não o teste só para passar.
+
+4. INSTALE A FERRAMENTA NESTE COMPUTADOR: baixe/clone o repositório, instale as dependências, configure o que for preciso e deixe um comando ou atalho pronto para eu usar. Peça minha confirmação antes de instalar algo fora da pasta do projeto ou que peça permissão de administrador, e não apague meus arquivos.
+
+5. DOCUMENTE INSTALAÇÃO E USO passo a passo no README, em português brasileiro simples, com exemplos reais de comando (entrada e saída esperada), para qualquer pessoa saber utilizar a ferramenta certinho sem precisar adivinhar nada. Atualize o README somente com o que foi realmente implementado e testado — nunca apresente como pronto algo que não funciona.
+
+6. ORGANIZE AS IMAGENS: mantenha o banner em assets/banner.svg referenciado no topo do README e, quando fizer sentido, adicione diagrama ou imagem de exemplo em assets/ explicando o fluxo da ferramenta. Deixe a estrutura profissional: README, PROMPT-MUSE.md, docs/architecture.md, LICENSE, .gitignore, src/, tests/ e assets/.
+
+RESPONSABILIDADE: respeite direitos autorais, privacidade, consentimento das pessoas e os termos de uso dos serviços envolvidos. Não implemente nada para burlar proteções, coletar dados de terceiros sem consentimento ou usar a ferramenta de forma abusiva.
+
+7. VERIFIQUE EXECUTANDO DE VERDADE: rode a ferramenta com um exemplo real, mostre a saída, rode os testes de novo e só considere pronto quando funcionar. No final, me entregue um resumo curto: o que a ferramenta faz, onde ficou instalada, o comando para usar, o que foi testado e passou, e como desinstalar se eu quiser.
+
+Meta: sair de repositório só organizado para ferramenta nota 10 — funcionando, testada, documentada e bonita.
 ```
