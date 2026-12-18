@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Logotipo Editor de Vídeos com IA">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#f87171"/></linearGradient></defs>
+<rect x="10" y="10" width="220" height="220" rx="52" fill="url(#g)"/>
+<rect x="10" y="10" width="220" height="220" rx="52" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+<circle cx="185" cy="55" r="42" fill="#ffffff" opacity="0.14"/>
+<text x="120" y="148" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff">▶</text>
+</svg>

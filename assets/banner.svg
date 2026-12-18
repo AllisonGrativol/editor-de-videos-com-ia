@@ -43,4 +43,5 @@
     <rect x="1004" y="232" width="80" height="9" rx="4" fill="#e2e8f0" opacity="0.9"/>
     <rect x="1016" y="248" width="56" height="9" rx="4" fill="#94a3b8" opacity="0.9"/>
   </g>
+<g aria-label="logotipo"><rect x="1088" y="18" width="94" height="94" rx="24" fill="#dc2626" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/><text x="1135" y="82" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#ffffff">▶</text></g>
 </svg>

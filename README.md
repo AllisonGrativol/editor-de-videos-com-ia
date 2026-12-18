@@ -2,6 +2,8 @@
 
 ![Editor de Vídeos com IA](assets/banner.svg)
 
+<p align="center"><img src="assets/logo.svg" alt="Logotipo Editor de Vídeos com IA" width="120"></p>
+
 Editor de vídeo programático: analisa um vídeo, detecta os silêncios, propõe os cortes e gera o plano de edição + o comando ffmpeg pronto para executar.
 
 > **Status:** MVP funcional testado em 2026-12-17. Funciona de verdade com Python + ffmpeg, mas ainda é um MVP — leia os limites honestos abaixo antes de usar para publicar.
