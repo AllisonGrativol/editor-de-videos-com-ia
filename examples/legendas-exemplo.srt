@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:02,500
+Fala, pessoal! Hoje eu vou editar este vídeo.
+
+2
+00:00:03,000 --> 00:00:05,500
+O programa corta os silêncios sozinho.

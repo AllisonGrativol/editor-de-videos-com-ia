@@ -2,55 +2,113 @@
 
 ![Editor de Vídeos com IA](assets/banner.svg)
 
-Editor de vídeo programático orientado por agentes para montagem, revisão e automação de cortes.
+Editor de vídeo programático: analisa um vídeo, detecta os silêncios, propõe os cortes e gera o plano de edição + o comando ffmpeg pronto para executar.
 
-> **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
+> **Status:** MVP funcional testado em 2026-12-17. Funciona de verdade com Python + ffmpeg, mas ainda é um MVP — leia os limites honestos abaixo antes de usar para publicar.
 
-## Objetivo
+## O que ele faz de verdade hoje
 
-Construir uma solução pequena, testável e documentada, evoluindo por entregas verificáveis em vez de promessas genéricas.
+- Analisa o vídeo com `ffprobe` (duração, resolução, codecs, se tem áudio). Sem ffprobe/arquivo, aceita metadados informados (`--duracao`, `--largura`, `--altura`).
+- Detecta silêncios com o filtro `silencedetect` do ffmpeg e propõe cortes mantendo só os trechos falados, com um respiro configurável (`--margem`).
+- Gera um **plano de edição estruturado** em `plano-de-edicao.json` e `plano-de-edicao.md`: cortes, formato, legendas, trilha e sugestões.
+- Formatos de saída: `vertical` (1080×1920), `horizontal` (1920×1080), `quadrado` (1080×1080) e `original`, com corte central sem deformar a imagem.
+- Legendas a partir de um `.srt` pronto ou de um `.txt` com as falas (vira um `.srt` rascunho com tempos proporcionais às palavras). Com `--queimar-legendas`, desenha a legenda no vídeo.
+- Trilha de fundo opcional (`--trilha`), misturada em volume baixo (0.15) quando o vídeo já tem áudio.
+- Gera o comando ffmpeg completo em `comando-ffmpeg.txt` e, com `--executar`, roda ele de verdade e entrega o MP4 editado.
 
-## Escopo planejado
+## E o "com IA"? (honestidade)
 
-- Timeline programável, tarefas de agentes, prévia e exportação.
-- Interface simples, mensagens de erro claras e configuração por arquivo de exemplo.
-- Testes automatizados para o comportamento principal.
-- Documentação de instalação, uso, limites e decisões técnicas.
+**Não existe modelo de IA dentro deste projeto ainda.** Hoje o "com IA" é automação por **regras e heurísticas documentadas** (detecção de silêncio, respiro nos cortes, sugestões por duração/formato) somada ao ffmpeg. O plano em JSON foi desenhado como ponto de extensão: amanhã um modelo de verdade pode sugerir cortes pelo conteúdo da fala gerando o mesmo formato de plano, sem mudar o restante. Detalhes em [`docs/architecture.md`](docs/architecture.md).
 
-## Stack planejada
+## Instalação
 
-- Python 3.11+
-- Git e GitHub para versionamento e revisão
+Pré-requisitos: Python 3.11+ (só biblioteca padrão, nada para instalar via pip) e [ffmpeg](https://ffmpeg.org/) no PATH para sondar, detectar silêncio e executar. Sem ffmpeg, ele ainda gera o plano a partir de metadados informados.
+
+```bash
+git clone https://github.com/AllisonGrativol/editor-de-videos-com-ia.git
+cd editor-de-videos-com-ia
+python3 src/main.py --help
+```
+
+## Uso
+
+Gerar só o plano (sem mexer no vídeo):
+
+```bash
+python3 src/main.py meu-video.mp4 --formato vertical
+# gera output/plano-de-edicao.json, output/plano-de-edicao.md
+# e output/comando-ffmpeg.txt
+```
+
+Editar de verdade, com legendas queimadas e trilha de fundo:
+
+```bash
+python3 src/main.py meu-video.mp4 --formato vertical \
+  --legendas examples/legendas-exemplo.srt --queimar-legendas \
+  --trilha trilha.mp3 --executar
+# gera output/video-editado.mp4
+```
+
+Sem arquivo/ffprobe, só com metadados informados:
+
+```bash
+python3 src/main.py --duracao 45 --largura 1920 --altura 1080 --formato vertical
+```
+
+### Exemplo real executado (2026-12-17)
+
+Vídeo de teste de 8s (640×360, som–silêncio–som–silêncio), formato vertical, legendas e trilha:
+
+```text
+$ python3 src/main.py bruto.mp4 --formato vertical --legendas examples/legendas-exemplo.srt --queimar-legendas --trilha trilha.mp3 --executar
+Vídeo: bruto.mp4 — 8.0s, 640x360, áudio: sim
+Silêncios detectados: 2 | trechos mantidos: 2 | duração estimada final: 4.45s
+Plano salvo em: output/plano-de-edicao.json e output/plano-de-edicao.md
+Comando ffmpeg salvo em: output/comando-ffmpeg.txt
+Executando ffmpeg...
+Vídeo editado gerado: output/video-editado.mp4
+```
+
+Resultado conferido com `ffprobe`: MP4 1080×1920, 4,53s, com áudio. Os arquivos de exemplo ficam em `examples/` (`legendas-exemplo.srt` e `falas-exemplo.txt`).
+
+## Testes
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+15 testes (unittest, sem rede). Os que precisam de ffmpeg são pulados automaticamente se ele não estiver instalado. Em 2026-12-17: **15 passaram**.
+
+## Limites honestos
+
+- Sem IA de verdade: nada de entender o conteúdo, escolher "melhores momentos" ou transcrever fala. Os cortes são só por silêncio.
+- Os tempos das legendas **não** são reajustados depois dos cortes — legenda queimada pode dessincronizar se muito silêncio for removido antes dela.
+- Legenda gerada de `.txt` é rascunho com tempo proporcional às palavras, não sincronização real.
+- O enquadramento vertical é corte central: assunto nas bordas pode sair do quadro.
+- Sem prévia visual/timeline gráfica: a revisão é pelo plano em Markdown/JSON.
 
 ## Estrutura
 
 ```text
 .
-├── docs/
-│   └── architecture.md
-├── src/
-├── tests/
+├── assets/banner.svg
+├── docs/architecture.md
+├── examples/            # legendas e falas de exemplo
+├── src/main.py          # CLI + heurísticas + geração do comando ffmpeg
+├── tests/test_main.py
 ├── .gitignore
 ├── LICENSE
+├── PROMPT-MUSE.md
 └── README.md
-```
-
-## Instalação e uso
-
-A instalação executável será publicada junto do primeiro MVP. Até lá, use `docs/architecture.md` como referência do desenho e acompanhe o roadmap abaixo.
-
-```bash
-git clone https://github.com/AllisonGrativol/editor-de-videos-com-ia.git
-cd editor-de-videos-com-ia
 ```
 
 ## Roadmap
 
-- [ ] Definir o menor caso de uso funcional
-- [ ] Implementar o núcleo com testes
-- [ ] Adicionar exemplo reproduzível de uso
-- [ ] Revisar segurança, privacidade e limites
-- [ ] Publicar a primeira versão utilizável
+- [x] Menor caso de uso funcional (plano + cortes por silêncio + ffmpeg)
+- [x] Testes automatizados e exemplo reproduzível
+- [ ] Reajustar os tempos das legendas após os cortes
+- [ ] Transcrição de fala para gerar legendas sincronizadas
+- [ ] Sugestões de corte por conteúdo (aí sim, com um modelo de IA)
 
 ## PROMPT PARA COLOCAR NO MUSE
 
